@@ -8,11 +8,12 @@ export const COMPANY_INFO = {
   whatsappUrl: 'https://wa.me/5511967808252',
   githubUrl: 'https://github.com/Fernandes-Yuri',
   githubHandle: 'github.com/Fernandes-Yuri',
-  logoSrc: '/assets/aistudio/image_a01848c0.png',
+  logoSrc: '/assets/bragatech-logo.webp',
+  logoFallbackSrc: '/assets/bragatech-logo.png',
   jurisdictionNote:
-    'Operação regida pela legislação brasileira vigente. Por privacidade cadastral de Microempreendedor Individual (MEI), o endereço físico não é exposto publicamente, aplicando-se o foro da comarca de domicílio do usuário ou consumidor.',
+    'Regida pela legislação brasileira, com foro na comarca de domicílio do usuário ou consumidor. Endereço físico omitido publicamente por privacidade cadastral de MEI.',
   institutionalNote:
-    'A Braga Tech centraliza o desenvolvimento, a publicação no Google Play Console, o código aberto e a manutenção contínua dos softwares desenvolvidos sob a titularidade de 68.988.543 YURI FERNANDES DOS SANTOS.',
+    'Operação independente que centraliza desenvolvimento, publicação no Google Play Console, código aberto e suporte direto sob a titularidade abaixo.',
 } as const;
 
 export type AppStatus = 'published' | 'development';
@@ -45,82 +46,82 @@ export const PORTFOLIO_PRODUCTS: SoftwareProduct[] = [
   {
     id: 'cido',
     name: 'Cido — Finanças Pessoais Offline',
-    category: 'Finanças Pessoais · Open Source',
+    category: 'Finanças · Open Source',
     platform: 'Android Nativo · Google Play',
     status: 'development',
-    statusLabel: 'Em desenvolvimento · Destaque',
+    statusLabel: 'Em validação · Destaque',
     featured: true,
     summary:
-      'Aplicativo Android nativo de finanças pessoais 100% on-device (local-first) e gratuito — sem paywalls, assinaturas, anúncios, login remoto ou servidores próprios.',
+      'Controle financeiro gratuito e 100% no aparelho — sem anúncios, paywalls, rastreadores ou servidores próprios.',
     description:
-      'Principal produto em desenvolvimento pela Braga Tech, atualmente em fase de validação para publicação no Google Play. Projetado com arquitetura local-first e zero-knowledge, armazena os dados exclusivamente no dispositivo com criptografia Room + SQLCipher e oferece backup opcional cifrado (.vault com Argon2id + AES-256-GCM) localmente via Storage Access Framework ou na pasta privada appDataFolder do Google Drive.',
-    distributionChannel: 'cido.web.app · GitHub · Google Play (em validação)',
+      'Principal aplicativo da Braga Tech, em validação para o Google Play. Opera com arquitetura local-first e zero-knowledge: os registros ficam cifrados no aparelho (Room + SQLCipher) e o backup opcional usa envelope .vault (Argon2id + AES-256-GCM) via armazenamento local ou pasta privada appDataFolder do Google Drive.',
+    distributionChannel: 'cido.web.app · GitHub · Google Play',
     packageName: 'br.com.cido',
     license: 'Apache License 2.0',
     highlights: [
-      '100% on-device (Room + SQLCipher) com backup opcional .vault cifrado via Argon2id + AES-256-GCM',
-      'Sem rastreadores, sem telemetria, sem anúncios e sem envio automático de dados financeiros',
-      'Migrações de banco de dados explícitas e testadas para garantir zero perda em atualizações',
-      'Código aberto sob licença Apache 2.0 com documentação e política de privacidade públicas',
+      'Criptografia local com Room + SQLCipher e backup .vault (Argon2id + AES-256-GCM)',
+      'Zero telemetria, zero anúncios e zero coleta remota de dados financeiros',
+      'Migrações de banco explícitas e testadas para preservar dados entre versões',
+      'Código aberto sob licença Apache 2.0 com documentação pública',
     ],
     privacySummary:
-      'Os dados financeiros ficam integralmente no aparelho do usuário. Não há servidores próprios coletando informações pessoais, nem SDKs de rastreamento ou anúncios.',
+      'Todos os dados permanecem no dispositivo do usuário. Não existem servidores próprios nem SDKs de rastreamento.',
     deletionGuidance:
-      'Como o Cido opera 100% localmente, basta excluir os dados do aplicativo no aparelho ou desinstalá-lo; backups opcionais na pasta privada do Google Drive podem ser removidos diretamente pelo usuário.',
+      'Limpe os dados do app ou desinstale para apagar tudo localmente; backups opcionais no Google Drive podem ser removidos pelo próprio usuário.',
     storeActionLabel: 'Falar sobre o Cido',
     websiteUrl: 'https://cido.web.app',
     websiteLabel: 'Acessar cido.web.app',
     repoUrl: 'https://github.com/Fernandes-Yuri/cido',
-    repoLabel: 'Repositório no GitHub',
+    repoLabel: 'Código no GitHub',
     privacyUrl: 'https://cido.web.app/privacidade',
   },
   {
     id: 'braga-web-apis',
-    name: 'Sistemas Web & Integrações Sob Medida',
+    name: 'Sistemas Web & Integrações',
     category: 'Engenharia Web',
-    platform: 'Web · APIs em Nuvem',
+    platform: 'Web · APIs',
     status: 'published',
     statusLabel: 'Em produção',
     summary:
-      'Portais web responsivos, páginas institucionais de produtos, painéis administrativos e serviços de integração construídos para sustentar projetos digitais da Braga Tech.',
+      'Sites responsivos, portais de documentação, painéis administrativos e integrações em produção.',
     description:
-      'Além de aplicativos móveis nativos, a Braga Tech projeta e mantém aplicações web modernas, páginas oficiais de documentação de aplicativos e integrações seguras em produção.',
-    distributionChannel: 'Web & Infraestrutura Gerenciada',
+      'Aplicações web construídas com TypeScript, React e Node.js, pensadas para velocidade, acessibilidade e manutenção simples em longo prazo.',
+    distributionChannel: 'Web & Hospedagem Gerenciada',
     highlights: [
-      'Desenvolvimento full-stack em TypeScript, React e Node.js com foco em acessibilidade',
-      'Documentação clara para verificação institucional e políticas de lojas de aplicativos',
-      'Arquitetura limpa com entrega contínua e monitoramento de estabilidade',
+      'TypeScript, React e Node.js com semântica acessível e performance móvel',
+      'Documentação técnica clara e entrega contínua automatizada',
+      'Cabeçalhos rígidos de segurança, HTTPS e monitoramento básico',
     ],
     privacySummary:
-      'Infraestrutura operada com conexões criptografadas (HTTPS), coleta mínima de dados e controle rigoroso de acesso.',
+      'Tráfego criptografado (HTTPS), coleta mínima e acesso restrito.',
     deletionGuidance:
-      'Titulares de dados podem acionar a Braga Tech diretamente pelo e-mail workfjsyuri@gmail.com para informações ou remoção de registros.',
-    storeActionLabel: 'Conversar sobre um projeto',
+      'Solicitações de informação ou remoção podem ser enviadas diretamente para workfjsyuri@gmail.com.',
+    storeActionLabel: 'Discutir um projeto',
     repoUrl: 'https://github.com/Fernandes-Yuri',
-    repoLabel: 'Ver projetos no GitHub',
+    repoLabel: 'Ver no GitHub',
   },
   {
     id: 'braga-mobile-utilities',
-    name: 'Linha Mobile — Utilitários Android',
+    name: 'Utilitários Android',
     category: 'Produtividade',
     platform: 'Android · Google Play',
     status: 'development',
     statusLabel: 'Em desenvolvimento',
     summary:
-      'Novas ferramentas móveis nativas voltadas à organização cotidiana, seguindo a mesma base de engenharia local-first, desempenho enxuto e respeito à privacidade.',
+      'Novas ferramentas leves para organização diária, com funcionamento offline e interface direta.',
     description:
-      'Frente contínua de pesquisa e desenvolvimento de aplicativos utilitários para Android sob a conta oficial Braga Tech no Google Play Console, priorizando simplicidade de uso e autonomia offline.',
-    distributionChannel: 'Google Play Console (em preparação)',
+      'Frente contínua de aplicativos nativos para Android sob a conta Braga Tech, priorizando baixo consumo, acessibilidade e autonomia sem nuvem obrigatória.',
+    distributionChannel: 'Google Play Console',
     highlights: [
-      'Interfaces leves, acessíveis e otimizadas para diferentes tamanhos de tela Android',
-      'Coleta mínima de dados pessoais desde a concepção (Privacy by Design)',
-      'Ciclo de testes automatizados e validação rigorosa antes de cada publicação',
+      'Interfaces enxutas, adaptadas a diferentes tamanhos de tela',
+      'Privacy by Design: minimização de permissões e dados',
+      'Testes automatizados antes de cada publicação',
     ],
     privacySummary:
-      'Todos os aplicativos publicados pela Braga Tech seguem integralmente a Política de Privacidade institucional disponível neste portal.',
+      'Todos os novos utilitários seguem a política de privacidade publicada neste portal.',
     deletionGuidance:
-      'Quando houver criação de conta ou armazenamento remoto, o usuário contará com exclusão direta no aplicativo e pelo canal oficial workfjsyuri@gmail.com.',
-    storeActionLabel: 'Consultar próximos lançamentos',
+      'Se algum app futuro usar conta remota, haverá opção direta de exclusão no app e pelo e-mail oficial.',
+    storeActionLabel: 'Consultar lançamentos',
   },
 ];
 
@@ -128,43 +129,49 @@ export interface EngineeringCapability {
   index: string;
   title: string;
   summary: string;
-  details: string;
   wide?: boolean;
 }
 
 export const ENGINEERING_CAPABILITIES: EngineeringCapability[] = [
   {
-    index: '01.',
-    title: 'Aplicativos Android Nativos & Google Play',
+    index: '01',
+    title: 'Android nativo com foco offline',
     summary:
-      'Arquitetura mobile nativa com foco em arquitetura local-first, criptografia no dispositivo, estabilidade e conformidade no Google Play Console.',
-    details:
-      'Estruturamos cada produto com migrações seguras, testes automatizados, transparência de Data Safety e manutenção previsível de SDK.',
+      'Aplicativos construídos para funcionar sem depender de rede, com criptografia local, migrações testadas e publicação limpa no Google Play.',
     wide: true,
   },
   {
-    index: '02.',
-    title: 'Interfaces Web de Alta Legibilidade',
+    index: '02',
+    title: 'Web rápida e acessível',
     summary:
-      'Construção de aplicações web rápidas, responsivas e claras para desktop e dispositivos móveis.',
-    details:
-      'Priorizamos semântica acessível, código sustentável e performance consistente em conexões móveis.',
+      'Interfaces responsivas em React e TypeScript, pensadas para legibilidade, baixo peso e boa indexação.',
   },
   {
-    index: '03.',
-    title: 'Privacidade & Conformidade LGPD',
+    index: '03',
+    title: 'Privacidade desde o desenho',
     summary:
-      'Modelagem orientada à minimização de dados, transparência documental e canais diretos de exclusão.',
-    details:
-      'Cada software nasce com documentação clara sobre finalidade de tratamento, segurança e direitos do titular.',
+      'Coleta mínima, documentação transparente e canais claros para remoção de dados conforme a LGPD.',
   },
   {
-    index: '04.',
-    title: 'Código Aberto, Suporte Direto & Evolução',
+    index: '04',
+    title: 'Código aberto e suporte direto',
     summary:
-      'Desenvolvimento transparente com repositórios públicos no GitHub e atendimento direto com quem escreve o código.',
-    details:
-      'Acompanhamos o ciclo de vida real dos softwares com correções ágeis, escuta ativa dos usuários e evolução incremental.',
+      'Repositórios públicos no GitHub e contato direto com quem escreve, testa e mantém cada versão.',
     wide: true,
   },
+];
+
+export interface ChapterItem {
+  id: string;
+  label: string;
+}
+
+export const PAGE_CHAPTERS: ChapterItem[] = [
+  { id: 'inicio', label: 'Início' },
+  { id: 'destaque', label: 'Cido' },
+  { id: 'portfolio', label: 'Portfólio' },
+  { id: 'engenharia', label: 'Engenharia' },
+  { id: 'institucional', label: 'Institucional' },
+  { id: 'privacidade', label: 'Legal' },
+  { id: 'contato', label: 'Contato' },
 ];

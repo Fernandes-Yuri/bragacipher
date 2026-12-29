@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CidoSpotlightSection } from './components/CidoSpotlightSection';
 import { ContactSection } from './components/ContactSection';
 import { EngineeringSection } from './components/EngineeringSection';
 import { Footer } from './components/Footer';
@@ -8,7 +9,8 @@ import { InstitutionalSection } from './components/InstitutionalSection';
 import { LegalSection } from './components/LegalSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
-import type { SoftwareProduct } from './data/company';
+import { ChapterNav } from './components/ScrollZoomStage';
+import { PAGE_CHAPTERS, PORTFOLIO_PRODUCTS, type SoftwareProduct } from './data/company';
 import type { ContactSubject } from './utils/contactValidation';
 
 export default function App() {
@@ -17,6 +19,9 @@ export default function App() {
     subject: ContactSubject;
     message: string;
   } | null>(null);
+
+  const featuredProduct =
+    PORTFOLIO_PRODUCTS.find((product) => product.featured) ?? PORTFOLIO_PRODUCTS[0];
 
   const handleRequestSupport = (product: SoftwareProduct) => {
     setPrefilledTopic({
@@ -31,18 +36,23 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] text-[#0B1422]">
+    <div className="min-h-screen bg-[#050911] text-[#0B1422]">
       <a
         href="#conteudo-principal"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#0B1422] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-[#138A7B] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
       >
         Pular para o conteúdo principal
       </a>
 
       <Header />
+      <ChapterNav chapters={PAGE_CHAPTERS} />
 
       <main id="conteudo-principal">
         <HeroSection />
+        <CidoSpotlightSection
+          product={featuredProduct}
+          onSelectProduct={(product) => setSelectedProduct(product)}
+        />
         <PortfolioSection
           onSelectProduct={(product) => setSelectedProduct(product)}
           onRequestSupport={handleRequestSupport}

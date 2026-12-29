@@ -8,28 +8,64 @@ interface ProductDetailModalProps {
   onRequestSupport: (product: SoftwareProduct) => void;
 }
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function ProductDetailModal({
   product,
   onClose,
   onRequestSupport,
 }: ProductDetailModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const previousFocusRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     if (!product) {
       return;
     }
 
+    previousFocusRef.current = document.activeElement as HTMLElement | null;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
     closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) {
+        return;
+      }
+
+      const focusables = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+      );
+      if (focusables.length === 0) {
+        return;
+      }
+
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = prevOverflow;
+      previousFocusRef.current?.focus();
+    };
   }, [product, onClose]);
 
   if (!product) {
@@ -41,18 +77,21 @@ export function ProductDetailModal({
       role="dialog"
       aria-modal="true"
       aria-labelledby="product-modal-title"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#0B1422]/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#050911]/75 p-4 backdrop-blur-xs"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
         }
       }}
     >
-      <div className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-xl sm:p-8">
+      <div
+        ref={dialogRef}
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-8"
+      >
         <div className="flex items-start justify-between gap-4 border-b border-slate-200 pb-5">
           <div>
-            <p className="text-xs font-medium text-[#138A7B]">
-              {product.platform} · {product.category} · {product.statusLabel}
+            <p className="text-xs font-semibold text-[#138A7B]">
+              {product.platform} · {product.statusLabel}
             </p>
             <h3
               id="product-modal-title"
@@ -81,12 +120,12 @@ export function ProductDetailModal({
 
         <div className="mt-6 space-y-6">
           <div>
-            <h4 className="text-sm font-semibold text-[#0B1422]">Sobre o software</h4>
+            <h4 className="text-sm font-semibold text-[#0B1422]">Visão geral</h4>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">{product.description}</p>
           </div>
 
           <div>
-            <h4 className="text-sm font-semibold text-[#0B1422]">Arquitetura e entregas</h4>
+            <h4 className="text-sm font-semibold text-[#0B1422]">Destaques técnicos</h4>
             <ul className="mt-2.5 space-y-2 text-sm leading-relaxed text-slate-600">
               {product.highlights.map((item) => (
                 <li key={item} className="flex gap-2.5">
@@ -112,7 +151,7 @@ export function ProductDetailModal({
                   rel="noopener noreferrer"
                   className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-[#138A7B] underline underline-offset-4 hover:text-[#0E6F63]"
                 >
-                  <span>Ler política específica do aplicativo</span>
+                  <span>Política específica do app</span>
                   <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               )}
@@ -123,13 +162,6 @@ export function ProductDetailModal({
                 {product.deletionGuidance}
               </p>
             </div>
-          </div>
-
-          <div className="border-t border-slate-200 pt-5 text-xs text-slate-500">
-            Desenvolvido por{' '}
-            <span className="font-medium text-[#0B1422]">{COMPANY_INFO.brandName}</span> (
-            {COMPANY_INFO.legalName} —{' '}
-            <span className="font-mono tabular-nums">CNPJ {COMPANY_INFO.cnpj}</span>).
           </div>
         </div>
 

@@ -1,8 +1,0 @@
-{
-  "name": "Braga Tech",
-  "description": "Site institucional e portfólio oficial de aplicativos da Braga Tech (68.988.543 YURI FERNANDES DOS SANTOS — CNPJ 68.988.543/0001-00), estúdio de desenvolvimento de software e conta de desenvolvedor Google Play.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
-}
