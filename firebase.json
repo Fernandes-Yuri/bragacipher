@@ -2,7 +2,7 @@
   "hosting": {
     "site": "bragatech",
     "public": "dist",
-    "cleanUrls": true,
+    "cleanUrls": false,
     "trailingSlash": false,
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "headers": [
