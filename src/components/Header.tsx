@@ -1,19 +1,19 @@
 import { useState } from 'react';
 import { Menu, X } from 'lucide-react';
 import { COMPANY_INFO } from '../data/company';
-import { ScrollProgressBar } from './ScrollZoomStage';
+import { ScrollProgressBar, scrollToChapter } from './ScrollZoomStage';
 
 interface NavLinkItem {
-  href: string;
+  id: string;
   label: string;
 }
 
 const NAV_LINKS: NavLinkItem[] = [
-  { href: '#destaque', label: 'Cido' },
-  { href: '#portfolio', label: 'Portfólio' },
-  { href: '#engenharia', label: 'Engenharia' },
-  { href: '#institucional', label: 'Institucional' },
-  { href: '#privacidade', label: 'Privacidade' },
+  { id: 'destaque', label: 'Cido' },
+  { id: 'portfolio', label: 'Portfólio' },
+  { id: 'engenharia', label: 'Engenharia' },
+  { id: 'institucional', label: 'Institucional' },
+  { id: 'privacidade', label: 'Privacidade' },
 ];
 
 export function Header() {
@@ -24,6 +24,7 @@ export function Header() {
       <div className="mx-auto flex h-full max-w-6xl items-center justify-between gap-8 px-6">
         <a
           href="#inicio"
+          onClick={(event) => scrollToChapter('inicio', event)}
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap font-display text-lg font-bold tracking-tight text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2DD4BF]"
         >
           <picture>
@@ -46,8 +47,9 @@ export function Header() {
         >
           {NAV_LINKS.map((link) => (
             <a
-              key={link.href}
-              href={link.href}
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={(event) => scrollToChapter(link.id, event)}
               className="shrink-0 whitespace-nowrap text-sm font-medium text-slate-300 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2DD4BF]"
             >
               {link.label}
@@ -58,6 +60,7 @@ export function Header() {
         <div className="flex shrink-0 items-center gap-3">
           <a
             href="#contato"
+            onClick={(event) => scrollToChapter('contato', event)}
             className="hidden shrink-0 whitespace-nowrap rounded-lg bg-[#138A7B] px-4 py-2 text-sm font-semibold text-white transition-colors duration-150 hover:bg-[#0E6F63] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2DD4BF] md:inline-flex"
           >
             Contato
@@ -87,9 +90,12 @@ export function Header() {
           <div className="flex flex-col gap-1">
             {NAV_LINKS.map((link) => (
               <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                key={link.id}
+                href={`#${link.id}`}
+                onClick={(event) => {
+                  setMobileMenuOpen(false);
+                  scrollToChapter(link.id, event);
+                }}
                 className="flex min-h-11 items-center rounded-md px-2 text-base font-medium text-slate-200 transition-colors hover:bg-white/5 hover:text-white"
               >
                 {link.label}
@@ -97,7 +103,10 @@ export function Header() {
             ))}
             <a
               href="#contato"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(event) => {
+                setMobileMenuOpen(false);
+                scrollToChapter('contato', event);
+              }}
               className="mt-2 inline-flex min-h-11 items-center justify-center rounded-lg bg-[#138A7B] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#0E6F63]"
             >
               Contato
