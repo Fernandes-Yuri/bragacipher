@@ -210,7 +210,7 @@ export function ProductDetailModal({
 
           <a
             href={`${COMPANY_INFO.whatsappUrl}?text=${encodeURIComponent(
-              `Olá, Braga Tech! Gostaria de informações sobre ${product.name}.`,
+              `Olá, ${COMPANY_INFO.brandName}! Gostaria de informações sobre ${product.name}.`,
             )}`}
             target="_blank"
             rel="noopener noreferrer"

@@ -1,5 +1,5 @@
 export const COMPANY_INFO = {
-  brandName: 'Braga Tech',
+  brandName: 'Braga Cipher',
   legalName: '68.988.543 YURI FERNANDES DOS SANTOS',
   cnpj: '68.988.543/0001-00',
   cnpjDigits: '68988543000100',
@@ -8,8 +8,8 @@ export const COMPANY_INFO = {
   whatsappUrl: 'https://wa.me/5511967808252',
   githubUrl: 'https://github.com/Fernandes-Yuri',
   githubHandle: 'github.com/Fernandes-Yuri',
-  logoSrc: '/assets/bragatech-logo.webp',
-  logoFallbackSrc: '/assets/bragatech-logo.png',
+  logoSrc: '/assets/bragacipher-logo.webp',
+  logoFallbackSrc: '/assets/bragacipher-logo.png',
   jurisdictionNote:
     'Regida pela legislação brasileira, com foro na comarca de domicílio do usuário ou consumidor. Endereço físico omitido publicamente por privacidade cadastral de MEI.',
   institutionalNote:
@@ -54,7 +54,7 @@ export const PORTFOLIO_PRODUCTS: SoftwareProduct[] = [
     summary:
       'Controle financeiro gratuito e 100% no aparelho — sem anúncios, paywalls, rastreadores ou servidores próprios.',
     description:
-      'Principal aplicativo da Braga Tech, em validação para o Google Play. Opera com arquitetura local-first e zero-knowledge: os registros ficam cifrados no aparelho (Room + SQLCipher) e o backup opcional usa envelope .vault (Argon2id + AES-256-GCM) via armazenamento local ou pasta privada appDataFolder do Google Drive.',
+      'Principal aplicativo da Braga Cipher, em validação para o Google Play. Opera com arquitetura local-first e zero-knowledge: os registros ficam cifrados no aparelho (Room + SQLCipher) e o backup opcional usa envelope .vault (Argon2id + AES-256-GCM) via armazenamento local ou pasta privada appDataFolder do Google Drive.',
     distributionChannel: 'cido.web.app · GitHub · Google Play',
     packageName: 'br.com.cido',
     license: 'Apache License 2.0',
@@ -110,7 +110,7 @@ export const PORTFOLIO_PRODUCTS: SoftwareProduct[] = [
     summary:
       'Novas ferramentas leves para organização diária, com funcionamento offline e interface direta.',
     description:
-      'Frente contínua de aplicativos nativos para Android sob a conta Braga Tech, priorizando baixo consumo, acessibilidade e autonomia sem nuvem obrigatória.',
+      'Frente contínua de aplicativos nativos para Android sob a conta Braga Cipher, priorizando baixo consumo, acessibilidade e autonomia sem nuvem obrigatória.',
     distributionChannel: 'Google Play Console',
     highlights: [
       'Interfaces enxutas, adaptadas a diferentes tamanhos de tela',

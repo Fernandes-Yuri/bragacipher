@@ -10,7 +10,12 @@ import { LegalSection } from './components/LegalSection';
 import { PortfolioSection } from './components/PortfolioSection';
 import { ProductDetailModal } from './components/ProductDetailModal';
 import { ChapterNav, scrollToChapter } from './components/ScrollZoomStage';
-import { PAGE_CHAPTERS, PORTFOLIO_PRODUCTS, type SoftwareProduct } from './data/company';
+import {
+  COMPANY_INFO,
+  PAGE_CHAPTERS,
+  PORTFOLIO_PRODUCTS,
+  type SoftwareProduct,
+} from './data/company';
 import type { ContactSubject } from './utils/contactValidation';
 
 export default function App() {
@@ -35,7 +40,7 @@ export default function App() {
   const handleRequestSupport = (product: SoftwareProduct) => {
     setPrefilledTopic({
       subject: product.id === 'braga-web-apis' ? 'parceria-projeto' : 'suporte-app',
-      message: `Olá, Braga Tech! Gostaria de falar sobre "${product.name}".`,
+      message: `Olá, ${COMPANY_INFO.brandName}! Gostaria de falar sobre "${product.name}".`,
     });
 
     scrollToChapter('contato');

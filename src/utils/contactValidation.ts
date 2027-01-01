@@ -59,7 +59,7 @@ export function hasValidationErrors(errors: ContactFormErrors): boolean {
 export function buildWhatsappHandoffUrl(values: ContactFormValues): string {
   const subjectLabel = SUBJECT_LABELS[values.subject];
   const text = [
-    `Olá, Braga Tech!`,
+    `Olá, ${COMPANY_INFO.brandName}!`,
     `Assunto: ${subjectLabel}`,
     `Nome: ${values.name.trim()}`,
     `E-mail: ${values.email.trim()}`,
@@ -71,7 +71,7 @@ export function buildWhatsappHandoffUrl(values: ContactFormValues): string {
 
 export function buildMailtoHandoffUrl(values: ContactFormValues): string {
   const subjectLabel = SUBJECT_LABELS[values.subject];
-  const subject = `[Braga Tech] ${subjectLabel} — ${values.name.trim()}`;
+  const subject = `[${COMPANY_INFO.brandName}] ${subjectLabel} — ${values.name.trim()}`;
   const body = [
     `Nome: ${values.name.trim()}`,
     `E-mail de retorno: ${values.email.trim()}`,

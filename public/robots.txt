@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://bragatech.web.app/sitemap.xml
+Sitemap: https://bragacipher.web.app/sitemap.xml
