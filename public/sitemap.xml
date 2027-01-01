@@ -14,11 +14,15 @@
     </image:image>
     <image:image>
       <image:loc>https://bragacipher.web.app/assets/og-image-square.png</image:loc>
-      <image:title>Braga Cipher — Miniatura Oficial</image:title>
+      <image:title>Braga Cipher — Miniatura Oficial 1:1</image:title>
     </image:image>
     <image:image>
       <image:loc>https://bragacipher.web.app/assets/bragacipher-logo.png</image:loc>
-      <image:title>Logotipo Oficial da Braga Cipher</image:title>
+      <image:title>Logotipo Oficial BC — Braga Cipher</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bragacipher.web.app/assets/screenshot-wide.png</image:loc>
+      <image:title>Portal Braga Cipher — Visão Desktop</image:title>
     </image:image>
   </url>
 </urlset>
