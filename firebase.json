@@ -28,8 +28,12 @@
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
       },
       {
-        "source": "/favicon.ico",
+        "source": "/@(favicon.ico|favicon.svg|safari-pinned-tab.svg)",
         "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }]
+      },
+      {
+        "source": "/@(browserconfig.xml|sitemap.xml|robots.txt)",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=86400" }]
       },
       {
         "source": "/site.webmanifest",
@@ -37,6 +41,10 @@
           { "key": "Content-Type", "value": "application/manifest+json; charset=utf-8" },
           { "key": "Cache-Control", "value": "public, max-age=86400" }
         ]
+      },
+      {
+        "source": "/",
+        "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
       },
       {
         "source": "**/*.html",

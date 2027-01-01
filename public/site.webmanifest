@@ -3,6 +3,7 @@
   "short_name": "Braga Cipher",
   "description": "Estúdio independente de desenvolvimento de software. Aplicativos Android nativos e sistemas web focados em desempenho, código aberto e privacidade.",
   "lang": "pt-BR",
+  "id": "/",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -10,40 +11,62 @@
   "theme_color": "#050911",
   "icons": [
     {
-      "src": "/assets/favicon-48.png",
+      "src": "/favicon.svg?v=2",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/favicon-48.png?v=2",
       "sizes": "48x48",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/favicon-96.png",
+      "src": "/assets/favicon-96.png?v=2",
       "sizes": "96x96",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/favicon-144.png",
+      "src": "/assets/favicon-144.png?v=2",
       "sizes": "144x144",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-192.png",
+      "src": "/assets/icon-192.png?v=2",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-512.png",
+      "src": "/assets/icon-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/assets/icon-maskable-512.png",
+      "src": "/assets/icon-maskable-512.png?v=2",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/assets/screenshot-wide.png?v=2",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Braga Cipher — Portal institucional e portfólio de aplicativos"
+    },
+    {
+      "src": "/assets/screenshot-narrow.png?v=2",
+      "sizes": "720x1280",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Braga Cipher — Experiência mobile e destaque Cido"
     }
   ]
 }

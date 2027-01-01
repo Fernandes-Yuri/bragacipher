@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050A14" />
+      <stop offset="100%" stop-color="#112036" />
+    </linearGradient>
+    <linearGradient id="bGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+    <linearGradient id="cGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF" />
+      <stop offset="100%" stop-color="#138A7B" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="108" fill="url(#bg)" />
+  <!-- Interlocked "C" (emerald-teal cipher link) -->
+  <path
+    fill="url(#cGrad)"
+    d="M210 228V188L274 124H364L406 166V218H368V182L348 162H290L248 204V228H210ZM210 284H248V316L229 335L210 316V284ZM286 350H348L368 330V294H406V346L364 388H278L261 371L286 350Z"
+  />
+  <!-- Interlocked "B" (metallic silver-white cipher link) -->
+  <path
+    fill="url(#bGrad)"
+    d="M104 124H234L253 143L228 168L222 162H142V237H246L266 217V196L289 173L304 188V230L278 256L304 282V332L248 388H104V124ZM142 275V350H232L266 316V296L246 275H142Z"
+  />
+</svg>

@@ -8,8 +8,8 @@ export const COMPANY_INFO = {
   whatsappUrl: 'https://wa.me/5511967808252',
   githubUrl: 'https://github.com/Fernandes-Yuri',
   githubHandle: 'github.com/Fernandes-Yuri',
-  logoSrc: '/assets/bragacipher-logo.webp',
-  logoFallbackSrc: '/assets/bragacipher-logo.png',
+  logoSrc: '/assets/bragacipher-logo.webp?v=2',
+  logoFallbackSrc: '/assets/bragacipher-logo.png?v=2',
   jurisdictionNote:
     'Regida pela legislação brasileira, com foro na comarca de domicílio do usuário ou consumidor. Endereço físico omitido publicamente por privacidade cadastral de MEI.',
   institutionalNote:
