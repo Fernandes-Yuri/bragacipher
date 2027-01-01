@@ -33,7 +33,7 @@ export function HeroSection() {
                   <source srcSet={COMPANY_INFO.logoSrc} type="image/webp" />
                   <img
                     src={COMPANY_INFO.logoFallbackSrc}
-                    alt="Logotipo da Braga Tech"
+                    alt={`Logotipo da ${COMPANY_INFO.brandName}`}
                     width={112}
                     height={112}
                     className="h-24 w-24 rounded-3xl object-cover sm:h-28 sm:w-28"
@@ -62,8 +62,8 @@ export function HeroSection() {
               </h1>
 
               <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                Aplicativos Android e plataformas web desenvolvidos pela Braga Tech com foco
-                em desempenho, código aberto e controle real dos seus dados.
+                Aplicativos Android e plataformas web desenvolvidos pela {COMPANY_INFO.brandName}{' '}
+                com foco em desempenho, código aberto e controle real dos seus dados.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center justify-center gap-4">

@@ -105,7 +105,7 @@ export function ContactSection({ prefilledTopic }: ContactSectionProps) {
                   Contato
                 </p>
                 <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
-                  Fale direto com a Braga Tech.
+                  Fale direto com a {COMPANY_INFO.brandName}.
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-slate-300">
                   Suporte aos aplicativos, solicitações de LGPD ou conversas sobre novos projetos.

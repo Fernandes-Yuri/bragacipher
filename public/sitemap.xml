@@ -1,9 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+>
   <url>
-    <loc>https://bragatech.web.app/</loc>
-    <lastmod>2026-12-29</lastmod>
+    <loc>https://bragacipher.web.app/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://bragacipher.web.app/assets/og-image.png</image:loc>
+      <image:title>Braga Cipher — Engenharia de Software e Aplicativos</image:title>
+      <image:caption>Estúdio independente de desenvolvimento de aplicativos Android nativos e sistemas web focados em privacidade.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://bragacipher.web.app/assets/og-image-square.png</image:loc>
+      <image:title>Braga Cipher — Miniatura Oficial</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://bragacipher.web.app/assets/bragacipher-logo.png</image:loc>
+      <image:title>Logotipo Oficial da Braga Cipher</image:title>
+    </image:image>
   </url>
 </urlset>

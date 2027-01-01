@@ -40,15 +40,17 @@ test('handoff URL builders encode subject and official contact channels', () => 
     name: 'Carlos Mendes',
     email: 'carlos@empresa.com',
     subject: 'verificacao-institucional',
-    message: 'Preciso confirmar os dados da conta Braga Tech.',
+    message: 'Preciso confirmar os dados da conta Braga Cipher.',
   };
 
   const waUrl = buildWhatsappHandoffUrl(validInput);
   const mailUrl = buildMailtoHandoffUrl(validInput);
 
   assert.ok(waUrl.startsWith('https://wa.me/5511967808252?text='));
+  assert.ok(waUrl.includes(encodeURIComponent('Braga Cipher')));
   assert.ok(waUrl.includes(encodeURIComponent('Carlos Mendes')));
 
   assert.ok(mailUrl.startsWith('mailto:workfjsyuri@gmail.com?subject='));
+  assert.ok(mailUrl.includes(encodeURIComponent('[Braga Cipher]')));
   assert.ok(mailUrl.includes(encodeURIComponent('Verificação institucional / Google Play')));
 });

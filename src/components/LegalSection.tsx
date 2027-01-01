@@ -73,7 +73,7 @@ export function LegalSection() {
 
               <div
                 role="tablist"
-                aria-label="Documentos legais da Braga Tech"
+                aria-label={`Documentos legais da ${COMPANY_INFO.brandName}`}
                 onKeyDown={handleKeyDown}
                 className="inline-flex flex-wrap gap-1 self-start rounded-xl border border-white/10 bg-white/[0.04] p-1 backdrop-blur-xs md:self-auto"
               >
@@ -251,7 +251,7 @@ export function LegalSection() {
                         Envie um e-mail para{' '}
                         <a
                           href={`mailto:${COMPANY_INFO.email}?subject=${encodeURIComponent(
-                            'Solicitação de Exclusão de Conta e Dados — Braga Tech',
+                            `Solicitação de Exclusão de Conta e Dados — ${COMPANY_INFO.brandName}`,
                           )}`}
                           className="font-medium text-[#5EEAD4] underline decoration-white/25 underline-offset-4 hover:decoration-[#2DD4BF]"
                         >

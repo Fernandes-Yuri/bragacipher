@@ -3,35 +3,57 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Braga Tech — Desenvolvimento de Software &amp; Aplicativos</title>
+    <title>Braga Cipher — Desenvolvimento de Software &amp; Aplicativos</title>
     <meta
       name="description"
       content="Estúdio independente de desenvolvimento de software. Aplicativos Android nativos e sistemas web focados em desempenho, código aberto e privacidade."
     />
-    <link rel="canonical" href="https://bragatech.web.app/" />
+    <meta
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"
+    />
+    <meta name="application-name" content="Braga Cipher" />
+    <meta name="apple-mobile-web-app-title" content="Braga Cipher" />
+    <link rel="canonical" href="https://bragacipher.web.app/" />
     <meta name="theme-color" content="#050911" />
-    <meta property="og:title" content="Braga Tech — Desenvolvimento de Software &amp; Aplicativos" />
+
+    <!-- Open Graph (WhatsApp, LinkedIn, Discord, Telegram, Facebook) -->
+    <meta property="og:title" content="Braga Cipher — Desenvolvimento de Software &amp; Aplicativos" />
     <meta
       property="og:description"
       content="Aplicativos Android nativos e sistemas web focados em desempenho, código aberto e privacidade."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://bragatech.web.app/" />
+    <meta property="og:url" content="https://bragacipher.web.app/" />
     <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content="Braga Tech" />
-    <meta property="og:image" content="https://bragatech.web.app/assets/og-image.png" />
+    <meta property="og:site_name" content="Braga Cipher" />
+    <meta property="og:image" content="https://bragacipher.web.app/assets/og-image.png" />
+    <meta property="og:image:secure_url" content="https://bragacipher.web.app/assets/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Braga Tech — Engenharia de Software e Aplicativos" />
+    <meta property="og:image:alt" content="Braga Cipher — Engenharia de Software e Aplicativos" />
+
+    <!-- X / Twitter Large Summary Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Braga Tech — Desenvolvimento de Software &amp; Aplicativos" />
+    <meta name="twitter:title" content="Braga Cipher — Desenvolvimento de Software &amp; Aplicativos" />
     <meta
       name="twitter:description"
       content="Aplicativos Android nativos e sistemas web focados em desempenho, código aberto e privacidade."
     />
-    <meta name="twitter:image" content="https://bragatech.web.app/assets/og-image.png" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/assets/favicon-64.png" />
+    <meta name="twitter:image" content="https://bragacipher.web.app/assets/og-image.png" />
+    <meta name="twitter:image:alt" content="Braga Cipher — Engenharia de Software e Aplicativos" />
+
+    <!-- Favicons & App Icons (Google Search requires multiples of 48px + root /favicon.ico) -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="/assets/favicon-48.png" />
+    <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon-96.png" />
+    <link rel="icon" type="image/png" sizes="144x144" href="/assets/favicon-144.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -44,16 +66,55 @@
         "@graph": [
           {
             "@type": "Organization",
-            "name": "Braga Tech",
-            "url": "https://bragatech.web.app/",
-            "logo": "https://bragatech.web.app/assets/bragatech-logo.png",
+            "@id": "https://bragacipher.web.app/#organization",
+            "name": "Braga Cipher",
+            "url": "https://bragacipher.web.app/",
+            "logo": {
+              "@type": "ImageObject",
+              "@id": "https://bragacipher.web.app/#logo",
+              "url": "https://bragacipher.web.app/assets/bragacipher-logo.png",
+              "contentUrl": "https://bragacipher.web.app/assets/bragacipher-logo.png",
+              "width": 512,
+              "height": 512,
+              "caption": "Braga Cipher"
+            },
+            "image": [
+              "https://bragacipher.web.app/assets/og-image.png",
+              "https://bragacipher.web.app/assets/og-image-square.png",
+              "https://bragacipher.web.app/assets/bragacipher-logo.png"
+            ],
             "email": "workfjsyuri@gmail.com",
             "sameAs": ["https://github.com/Fernandes-Yuri"]
           },
           {
             "@type": "WebSite",
-            "name": "Braga Tech",
-            "url": "https://bragatech.web.app/",
+            "@id": "https://bragacipher.web.app/#website",
+            "name": "Braga Cipher",
+            "alternateName": "bragacipher.web.app",
+            "url": "https://bragacipher.web.app/",
+            "inLanguage": "pt-BR",
+            "publisher": {
+              "@id": "https://bragacipher.web.app/#organization"
+            }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://bragacipher.web.app/#webpage",
+            "url": "https://bragacipher.web.app/",
+            "name": "Braga Cipher — Desenvolvimento de Software & Aplicativos",
+            "isPartOf": {
+              "@id": "https://bragacipher.web.app/#website"
+            },
+            "about": {
+              "@id": "https://bragacipher.web.app/#organization"
+            },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://bragacipher.web.app/assets/og-image.png",
+              "width": 1200,
+              "height": 630
+            },
+            "thumbnailUrl": "https://bragacipher.web.app/assets/og-image-square.png",
             "inLanguage": "pt-BR"
           },
           {
@@ -68,9 +129,7 @@
               "priceCurrency": "BRL"
             },
             "author": {
-              "@type": "Organization",
-              "name": "Braga Tech",
-              "url": "https://bragatech.web.app/"
+              "@id": "https://bragacipher.web.app/#organization"
             }
           }
         ]
