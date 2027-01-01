@@ -1,15 +1,15 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react';
 import type { ChapterItem } from '../data/company';
+import {
+  clamp,
+  computeChapterScrollTarget,
+  computeFlowStageMotion,
+  computeStageMotion,
+  type StageMotionOptions,
+  type StageMotionState,
+} from '../utils/scrollZoom';
 
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(max, Math.max(min, value));
-}
-
-function easeOutCubic(t: number): number {
-  return 1 - Math.pow(1 - t, 3);
-}
-
-function usePrefersReducedMotion(): boolean {
+export function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
@@ -24,33 +24,143 @@ function usePrefersReducedMotion(): boolean {
   return reduced;
 }
 
+/**
+ * Smoothly scrolls to a chapter's 1.0x focus plateau (when sticky) or top offset (when flow),
+ * preventing anchor jumps from landing on progress=0 where the stage is still zoomed out.
+ */
+export function scrollToChapter(
+  chapterId: string,
+  event?: MouseEvent<HTMLAnchorElement>,
+): void {
+  const target = document.getElementById(chapterId);
+  if (!target) return;
+
+  event?.preventDefault();
+
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rect = target.getBoundingClientRect();
+  const sectionTop = rect.top + window.scrollY;
+  const sectionHeight = target.offsetHeight;
+  const viewportHeight = window.innerHeight || 1;
+
+  const isSticky = target.dataset.stageMode === 'sticky' && !reduced;
+  const startFocused = target.dataset.startFocused === 'true';
+
+  const destinationY = computeChapterScrollTarget({
+    sectionTop,
+    sectionHeight,
+    viewportHeight,
+    headerOffset: 64,
+    isSticky,
+    startFocused,
+    focusProgress: 0.44,
+  });
+
+  if (window.location.hash !== `#${chapterId}`) {
+    window.history.pushState(null, '', `#${chapterId}`);
+  }
+
+  window.scrollTo({
+    top: destinationY,
+    behavior: reduced ? 'auto' : 'smooth',
+  });
+}
+
+export interface StageRenderContext {
+  progress: number;
+  motion: StageMotionState;
+  isSticky: boolean;
+  reducedMotion: boolean;
+}
+
 interface ScrollZoomStageProps {
-  children: (progress: number) => ReactNode;
+  children: (ctx: StageRenderContext) => ReactNode;
   id?: string;
   className?: string;
   innerClassName?: string;
-  /** Multiplier controlling how long the sticky scene lingers in viewport heights. */
+  /** Scroll runway height when sticky mode is active. */
   heightClassName?: string;
+  /** Camera motion preset options. */
+  motionOptions?: StageMotionOptions;
+  /** Ambient radial glow placement & tint for chapter-to-chapter spatial variety. */
+  glowPosition?: string;
+  /** Whether to display the subtle perspective grid behind this scene. */
+  showGrid?: boolean;
 }
 
+const RESTING_MOTION: StageMotionState = {
+  scale: 1,
+  opacity: 1,
+  translateY: 0,
+  glowScale: 1,
+  glowOpacity: 0.45,
+  gridScale: 1,
+  gridOpacity: 0.45,
+  phase: 'focused',
+};
+
 /**
- * Sticky full-height scroll scene that emits normalized progress (0..1)
- * smoothly as the user scrolls down OR back up — powering TikTok-like zoom depth.
+ * Full-site scroll-zoom stage.
+ * - Uses full sticky 100svh camera staging whenever content fits comfortably in the viewport.
+ * - Automatically switches to unclipped responsive scroll-through zoom when content is taller
+ *   than the viewport (e.g. compact mobile screens), guaranteeing zero clipped controls or text.
  */
 export function ScrollZoomStage({
   children,
   id,
   className = '',
   innerClassName = '',
-  heightClassName = 'min-h-[145svh]',
+  heightClassName = 'min-h-[152svh]',
+  motionOptions,
+  glowPosition = '50% 44%',
+  showGrid = false,
 }: ScrollZoomStageProps) {
   const sectionRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
   const reducedMotion = usePrefersReducedMotion();
-  const [progress, setProgress] = useState(0);
+
+  const startFocused = Boolean(motionOptions?.startFocused);
+  const holdOnExit = Boolean(motionOptions?.holdOnExit);
+
+  const [fitsViewport, setFitsViewport] = useState(true);
+  const [progress, setProgress] = useState(startFocused ? 0 : 0.5);
+  const [flowMotion, setFlowMotion] = useState<StageMotionState>(RESTING_MOTION);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      setFitsViewport(false);
+      return;
+    }
+
+    const contentEl = contentRef.current;
+    if (!contentEl) return;
+
+    const checkFit = () => {
+      const vh = window.innerHeight || 800;
+      // Leave breathing room for 64px sticky header + vertical safety margin
+      const maxStickyContentHeight = Math.max(320, vh - 84);
+      const measured = contentEl.scrollHeight;
+      setFitsViewport(measured <= maxStickyContentHeight);
+    };
+
+    checkFit();
+
+    const ro = new ResizeObserver(checkFit);
+    ro.observe(contentEl);
+    window.addEventListener('resize', checkFit, { passive: true });
+
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', checkFit);
+    };
+  }, [reducedMotion]);
+
+  const isSticky = !reducedMotion && fitsViewport;
 
   useEffect(() => {
     if (reducedMotion) {
       setProgress(0.5);
+      setFlowMotion(RESTING_MOTION);
       return;
     }
 
@@ -62,9 +172,45 @@ export function ScrollZoomStage({
       if (!el) return;
 
       const rect = el.getBoundingClientRect();
-      const scrollable = Math.max(1, el.offsetHeight - window.innerHeight);
-      const raw = clamp(-rect.top / scrollable, 0, 1);
-      setProgress(raw);
+      const vh = window.innerHeight || 1;
+
+      // Skip state churn when far off-screen, clamping cleanly to boundary state
+      if (rect.bottom < -vh * 0.75) {
+        if (isSticky) {
+          setProgress((prev) => (prev === 1 ? prev : 1));
+        }
+        return;
+      }
+      if (rect.top > vh * 1.75) {
+        if (isSticky) {
+          setProgress((prev) => (prev === 0 ? prev : 0));
+        }
+        return;
+      }
+
+      if (isSticky) {
+        const scrollable = Math.max(1, el.offsetHeight - vh);
+        const next = clamp(-rect.top / scrollable, 0, 1);
+        setProgress((prev) => (Math.abs(next - prev) < 0.0015 ? prev : next));
+      } else {
+        const nextFlow = computeFlowStageMotion({
+          rectTop: rect.top,
+          rectBottom: rect.bottom,
+          viewportHeight: vh,
+          startFocused,
+          holdOnExit,
+        });
+        setFlowMotion((prev) => {
+          if (
+            Math.abs(prev.scale - nextFlow.scale) < 0.0015 &&
+            Math.abs(prev.opacity - nextFlow.opacity) < 0.002 &&
+            Math.abs(prev.translateY - nextFlow.translateY) < 0.4
+          ) {
+            return prev;
+          }
+          return nextFlow;
+        });
+      }
     };
 
     const schedule = () => {
@@ -82,102 +228,61 @@ export function ScrollZoomStage({
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, isSticky, startFocused, holdOnExit]);
+
+  const motion: StageMotionState = reducedMotion
+    ? RESTING_MOTION
+    : isSticky
+      ? computeStageMotion(progress, motionOptions)
+      : flowMotion;
 
   return (
     <section
       id={id}
       ref={sectionRef}
-      className={`relative ${reducedMotion ? 'min-h-[100svh]' : heightClassName} ${className}`}
+      data-stage-mode={isSticky ? 'sticky' : 'flow'}
+      data-start-focused={startFocused ? 'true' : 'false'}
+      className={`relative overflow-x-clip ${isSticky ? heightClassName : 'py-20 sm:py-24'} ${className}`}
     >
       <div
-        className={`sticky top-0 flex min-h-[100svh] items-center justify-center overflow-hidden ${innerClassName}`}
+        className={
+          isSticky
+            ? `sticky top-0 flex min-h-[100svh] items-center justify-center overflow-hidden ${innerClassName}`
+            : `relative flex w-full items-center justify-center ${innerClassName}`
+        }
       >
-        {children(reducedMotion ? 0.5 : progress)}
+        {/* Ambient radial depth glow synchronized with stage camera */}
+        <div
+          aria-hidden="true"
+          className="zoom-layer pointer-events-none absolute inset-0"
+          style={{
+            opacity: motion.glowOpacity,
+            transform: `scale(${motion.glowScale.toFixed(3)})`,
+            background: `radial-gradient(circle at ${glowPosition}, rgba(20, 184, 166, 0.22), rgba(19, 138, 123, 0.07) 36%, transparent 68%)`,
+          }}
+        />
+
+        {showGrid && (
+          <div
+            aria-hidden="true"
+            className="stage-grid stage-grid-fade pointer-events-none absolute inset-0"
+            style={{
+              transform: `scale(${motion.gridScale.toFixed(3)})`,
+              opacity: motion.gridOpacity,
+            }}
+          />
+        )}
+
+        <div ref={contentRef} className="relative z-10 w-full">
+          {children({
+            progress: reducedMotion ? 0.5 : progress,
+            motion,
+            isSticky,
+            reducedMotion,
+          })}
+        </div>
       </div>
     </section>
-  );
-}
-
-interface ScrollZoomRevealProps {
-  children: ReactNode;
-  className?: string;
-  /** Subtle zoom range: starts scaled down and eases to 1.0 near viewport center. */
-  minScale?: number;
-  maxScale?: number;
-  /** When true, slightly zooms past 1.0 as it leaves upward. */
-  zoomOutOnExit?: boolean;
-}
-
-/**
- * Lightweight GPU-composited scroll-zoom wrapper for normal flow blocks & cards.
- * Responds reversibly when scrolling both down and up.
- */
-export function ScrollZoomReveal({
-  children,
-  className = '',
-  minScale = 0.92,
-  maxScale = 1,
-  zoomOutOnExit = true,
-}: ScrollZoomRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || reducedMotion) return;
-
-    let rafId = 0;
-
-    const update = () => {
-      rafId = 0;
-      const rect = el.getBoundingClientRect();
-      const vh = window.innerHeight || 1;
-      const center = rect.top + rect.height * 0.5;
-      // -1 = far below viewport, 0 = centered, +1 = far above viewport
-      const delta = clamp((vh * 0.52 - center) / (vh * 0.72), -1, 1);
-
-      let scale = maxScale;
-      let opacity = 1;
-      let translateY = 0;
-
-      if (delta < 0) {
-        const enter = easeOutCubic(1 + delta); // 0 -> 1 as it approaches center
-        scale = minScale + (maxScale - minScale) * enter;
-        opacity = 0.35 + 0.65 * enter;
-        translateY = (1 - enter) * 28;
-      } else if (zoomOutOnExit) {
-        const exit = delta; // 0 -> 1 as it leaves above
-        scale = maxScale + exit * 0.035;
-        opacity = 1 - exit * 0.32;
-        translateY = -exit * 14;
-      }
-
-      el.style.transform = `translate3d(0, ${translateY.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
-      el.style.opacity = opacity.toFixed(3);
-    };
-
-    const schedule = () => {
-      if (!rafId) {
-        rafId = window.requestAnimationFrame(update);
-      }
-    };
-
-    update();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule, { passive: true });
-
-    return () => {
-      if (rafId) window.cancelAnimationFrame(rafId);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-    };
-  }, [reducedMotion, minScale, maxScale, zoomOutOnExit]);
-
-  return (
-    <div ref={ref} className={`zoom-layer ${className}`}>
-      {children}
-    </div>
   );
 }
 
@@ -236,33 +341,48 @@ interface ChapterNavProps {
 }
 
 /**
- * Minimal side rail indicator on wide screens for instant chapter jumping.
+ * Side rail chapter indicator on wide screens, unified on the full dark stage
+ * and wired to scroll directly into each chapter's 1.0x focus plateau.
  */
 export function ChapterNav({ chapters }: ChapterNavProps) {
   const [activeId, setActiveId] = useState(chapters[0]?.id ?? '');
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+    let rafId = 0;
+
+    const updateActive = () => {
+      rafId = 0;
+      const probeY = (window.innerHeight || 800) * 0.45;
+      let matched = chapters[0]?.id ?? '';
+
+      for (const chapter of chapters) {
+        const node = document.getElementById(chapter.id);
+        if (!node) continue;
+        const rect = node.getBoundingClientRect();
+        if (rect.top <= probeY) {
+          matched = chapter.id;
         }
-      },
-      { threshold: [0.2, 0.45, 0.7], rootMargin: '-15% 0px -25% 0px' },
-    );
+      }
 
-    for (const chapter of chapters) {
-      const node = document.getElementById(chapter.id);
-      if (node) observer.observe(node);
-    }
+      setActiveId((prev) => (prev === matched ? prev : matched));
+    };
 
-    return () => observer.disconnect();
+    const schedule = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    updateActive();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
   }, [chapters]);
-
-  const isDarkSection = activeId === 'inicio' || activeId === 'destaque';
 
   return (
     <nav
@@ -275,18 +395,16 @@ export function ChapterNav({ chapters }: ChapterNavProps) {
           <a
             key={chapter.id}
             href={`#${chapter.id}`}
+            onClick={(event) => scrollToChapter(chapter.id, event)}
             aria-label={`Ir para ${chapter.label}`}
             aria-current={isActive ? 'true' : undefined}
             className="group flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2DD4BF]"
           >
             <span
-              className={`rounded-full px-2 py-0.5 text-[11px] font-medium transition-all duration-200 ${
+              className={`rounded-full border border-white/10 px-2.5 py-0.5 text-[11px] font-medium backdrop-blur-xs transition-all duration-200 ${
                 isActive
-                  ? isDarkSection
-                    ? 'translate-x-0 bg-white/10 text-[#5EEAD4] opacity-100'
-                    : 'translate-x-0 bg-[#0B1422] text-white opacity-100'
-                  : 'translate-x-1 opacity-0 group-hover:translate-x-0 group-hover:opacity-100 ' +
-                    (isDarkSection ? 'bg-white/10 text-slate-200' : 'bg-slate-200 text-[#0B1422]')
+                  ? 'translate-x-0 bg-[#138A7B]/30 text-[#5EEAD4] opacity-100 ring-1 ring-[#2DD4BF]/35'
+                  : 'translate-x-1 bg-white/10 text-slate-200 opacity-0 group-hover:translate-x-0 group-hover:opacity-100'
               }`}
             >
               {chapter.label}
@@ -294,10 +412,8 @@ export function ChapterNav({ chapters }: ChapterNavProps) {
             <span
               className={`block rounded-full transition-all duration-200 ${
                 isActive
-                  ? 'h-2.5 w-2.5 bg-[#2DD4BF] shadow-[0_0_12px_rgba(45,212,191,0.8)]'
-                  : isDarkSection
-                    ? 'h-1.5 w-1.5 bg-white/35 group-hover:bg-white/80'
-                    : 'h-1.5 w-1.5 bg-slate-400/70 group-hover:bg-[#0B1422]'
+                  ? 'h-2.5 w-2.5 bg-[#2DD4BF] shadow-[0_0_12px_rgba(45,212,191,0.85)]'
+                  : 'h-1.5 w-1.5 bg-white/35 group-hover:bg-white/80'
               }`}
             />
           </a>

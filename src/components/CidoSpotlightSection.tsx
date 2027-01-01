@@ -1,5 +1,6 @@
 import { ArrowUpRight, Github, Globe, Lock, ShieldCheck, Smartphone } from 'lucide-react';
 import type { SoftwareProduct } from '../data/company';
+import { computeLayerMotion } from '../utils/scrollZoom';
 import { ScrollZoomStage } from './ScrollZoomStage';
 
 interface CidoSpotlightSectionProps {
@@ -21,36 +22,22 @@ export function CidoSpotlightSection({
     <ScrollZoomStage
       id="destaque"
       heightClassName="min-h-[160svh]"
+      glowPosition="50% 50%"
       className="border-t border-white/5 bg-gradient-to-b from-[#050911] via-[#091525] to-[#0B1422] text-white"
       innerClassName="px-6 py-20"
     >
-      {(progress) => {
-        // Classic TikTok-style zoom-in -> hold -> zoom-out curve
-        const clampedIn = Math.min(1, progress / 0.42);
-        const easedIn = 1 - Math.pow(1 - clampedIn, 3);
-        const exitAmount = Math.max(0, (progress - 0.72) / 0.28);
-
-        const cardScale = 0.8 + easedIn * 0.2 + exitAmount * 0.08;
-        const cardOpacity = 0.2 + easedIn * 0.8 - exitAmount * 0.5;
-        const cardY = (1 - easedIn) * 44 - exitAmount * 28;
-        const glowScale = 0.75 + easedIn * 0.45 + exitAmount * 0.25;
+      {({ progress, motion, isSticky }) => {
+        const specsLayer = isSticky
+          ? computeLayerMotion(progress, { stagger: 0.08, enterScale: 0.92 })
+          : motion;
 
         return (
           <div className="relative mx-auto w-full max-w-5xl">
             <div
-              aria-hidden="true"
-              className="zoom-layer pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#14B8A6]/20 blur-[110px] sm:h-[520px] sm:w-[640px]"
-              style={{
-                transform: `translate(-50%, -50%) scale(${glowScale.toFixed(3)})`,
-                opacity: Math.max(0.15, cardOpacity * 0.85),
-              }}
-            />
-
-            <div
               className="zoom-layer relative overflow-hidden rounded-[28px] border border-white/12 bg-[#0D1A2B]/85 p-7 shadow-[0_32px_90px_rgba(0,0,0,0.55)] backdrop-blur-md sm:p-11"
               style={{
-                transform: `translate3d(0, ${cardY.toFixed(1)}px, 0) scale(${cardScale.toFixed(3)})`,
-                opacity: Math.max(0, cardOpacity),
+                transform: `translate3d(0, ${motion.translateY.toFixed(1)}px, 0) scale(${motion.scale.toFixed(3)})`,
+                opacity: motion.opacity,
               }}
             >
               <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
@@ -59,7 +46,7 @@ export function CidoSpotlightSection({
                     <span className="rounded-full bg-[#138A7B]/25 px-3 py-1 text-[#5EEAD4] ring-1 ring-[#2DD4BF]/35">
                       Destaque atual
                     </span>
-                    <span className="text-slate-400">{product.statusLabel}</span>
+                    <span className="text-slate-300">{product.statusLabel}</span>
                     {product.license && (
                       <span className="font-mono text-slate-400">· {product.license}</span>
                     )}
@@ -114,7 +101,16 @@ export function CidoSpotlightSection({
                   </div>
                 </div>
 
-                <div className="space-y-3 lg:col-span-5">
+                <div
+                  className="zoom-layer space-y-3 lg:col-span-5"
+                  style={
+                    isSticky
+                      ? {
+                          transform: `translate3d(0, ${(specsLayer.translateY * 0.45).toFixed(1)}px, 0)`,
+                        }
+                      : undefined
+                  }
+                >
                   {SPECS.map((spec) => {
                     const Icon = spec.icon;
                     return (
